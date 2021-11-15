@@ -49,9 +49,151 @@ Name|String|Tab Name
 Option|Type|Definition|Value
 -|-|-|-
 Name|String|Section Name
-Side|String|Determines on what side of tab it will be|Right / Left / Longest / nil
+Side|String|Determines on what side of tab it will be|Right \| Left \| Longest \| nil
 #### Functions
 ##### ChangeName
 ```js
 <void> Section:ChangeName(<string> Name)
+```
+### Label
+```js
+<table> Label = Tab:AddLabel(<table> Options)
+```
+#### Options
+Option|Type|Definition|Value
+-|-|-|-
+Text|String|Label Text
+Side|String|Determines on what side of tab it will be|Right \| Left \| Longest | nil
+#### Functions
+##### ChangeText
+```js
+<void> Label:ChangeText(<string> Text)
+```
+### Button
+```js
+<table> Button = Tab:AddButton(<table> Options)
+```
+#### Options
+Option|Type|Definition|Value
+-|-|-|-
+Name|String|Button Name
+Side|String|Determines on what side of tab it will be|Right \| Left \| Longest \| nil
+|||
+Callback|Function|Executes code when you click button
+#### Functions
+##### ChangeName
+```js
+<void> Button:ChangeName(<string> Name)
+```
+##### ChangeCallback
+```js
+<void> Button:ChangeCallback(<function> Callback)
+```
+### Toggle
+```js
+<table> Toggle = Tab:AddToggle(<table> Options)
+```
+#### Options
+Option|Type|Definition|Value
+-|-|-|-
+Name|String|Toggle Name
+Side|String|Determines on what side of tab it will be|Right \| Left \| Longest \| nil
+|||
+Value|Boolean|Determines state of toggle by default|true \| false
+Callback|Function|Executes code when you click toggle|State
+#### Functions
+##### ChangeName
+```js
+<void> Toggle:ChangeName(<string> Name)
+```
+##### ChangeValue
+```js
+<void> Toggle:ChangeValue(<boolean> State)
+```
+##### ChangeCallback
+```js
+<void> Toggle:ChangeCallback(<function> Callback)
+```
+##### AddBind
+```js
+<table> Toggle:AddBind(<table> Options)
+```
+See [Bind](https://github.com/AlexR32/BracketRewrite/wiki/Documentation#bind) for list of options and functions
+### Slider
+```js
+<table> Slider = Tab:AddSlider(<table> Options)
+```
+#### Options
+Option|Type|Definition|Value
+-|-|-|-
+Name|String|Slider Name
+Side|String|Determines on what side of tab it will be|Right \| Left \| Longest \| nil
+|||
+Max|Number|Max number
+Min|Number|Min number
+Precise|Number|Determines where point will be after an integer (0 = integer)
+Unit|String|Determines what unit behind the number
+Value|Number|Determines value of slider by default
+Callback|Function|Executes code when you click button|Number
+#### Functions
+##### ChangeName
+```js
+<void> Slider:ChangeName(<string> Name)
+```
+##### ChangeValue
+```js
+<void> Slider:ChangeValue(<number> Value)
+```
+##### ChangeCallback
+```js
+<void> Slider:ChangeCallback(<function> Callback)
+```
+### Bind
+```js
+<table> Bind = Tab:AddBind(<table> Options)
+```
+#### Options
+Option|Type|Definition|Value
+-|-|-|-
+Name|String|Keybind Name
+Side|String|Determines on what side of tab it will be|Right \| Left \| Longest \| nil
+|||
+Key|String|Determines what key will be by default
+Mouse|Boolean|Toggle mouse binds?
+Callback|Function|Executes code when you press key|Pressed \| Key
+Blacklist|Table|Already have some blacklisted buttons
+#### Functions
+##### ChangeName
+```js
+<void> Bind:ChangeName(<string> Name)
+```
+### Dropdown
+```js
+<table> Dropdown = Tab:AddDropdown(<table> Options)
+```
+#### Options
+Option|Type|Definition|Value
+-|-|-|-
+Name|String|Dropdown Name
+Side|String|Determines on what side of tab it will be|Right \| Left \| Longest \| nil
+|||
+List|Table|adds options in list
+Default|String|Chooses default option in list
+Callback|Function|Executes code when choosing option|Option Name
+#### Functions
+##### ChangeName
+```js
+<void> Dropdown:ChangeName(<string> Name)
+```
+##### AddOption
+```js
+<void> Dropdown:AddOption(<string> Name)
+```
+##### RemoveOption
+```js
+<void> Dropdown:RemoveOption(<string> Name)
+```
+##### SelectOption
+```js
+<void> Dropdown:SelectOption(<string> Name)
 ```
