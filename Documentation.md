@@ -55,6 +55,7 @@ Side|String|Determines on what side of tab it will be|Right \| Left \| Longest \
 ```js
 <void> Section:ChangeName(<string> Name)
 ```
+p.s you can use items in tab and section
 ### Label
 ```js
 <table> Label = Tab:AddLabel(<table> Options)
