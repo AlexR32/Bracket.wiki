@@ -149,6 +149,37 @@ Callback|Function|Executes code when you click button|Number
 ```js
 <void> Slider:ChangeCallback(<function> Callback)
 ```
+### Textbox
+```js
+<table> Textbox = Tab:AddTextbox(<table> Options)
+```
+#### Options
+Option|Type|Definition|Value
+-|-|-|-
+Name|String|Textbox Name
+Side|String|Determines on what side of tab it will be|Right \| Left \| Longest \| nil
+|||
+Text|String|Textbox text by default
+Placeholder|String|Placeholder for textbox by default
+NumbersOnly|Boolean|callback only numbers?
+Callback|Function|Executes code when you press enter on textbox
+#### Functions
+##### ChangeName
+```js
+<void> Textbox:ChangeName(<string> Name)
+```
+##### ChangeText
+```js
+<void> Textbox:ChangeText(<string> Text)
+```
+##### ChangePlaceholder
+```js
+<void> Textbox:ChangePlaceholder(<string> Text)
+```
+##### ChangeCallback
+```js
+<void> Textbox:ChangeCallback(<function> Callback)
+```
 ### Bind
 ```js
 <table> Bind = Tab:AddBind(<table> Options)
@@ -167,6 +198,10 @@ Blacklist|Table|Already have some blacklisted buttons
 ##### ChangeName
 ```js
 <void> Bind:ChangeName(<string> Name)
+```
+##### ChangeCallback
+```js
+<void> Bind:ChangeCallback(<function> Callback)
 ```
 ### Dropdown
 ```js
@@ -197,4 +232,29 @@ Callback|Function|Executes code when choosing option|Option Name
 ##### SelectOption
 ```js
 <void> Dropdown:SelectOption(<string> Name)
+```
+### Colorpicker
+```js
+<table> Colorpicker = Tab:AddColorpicker(<table> Options)
+```
+#### Options
+Option|Type|Definition|Value
+-|-|-|-
+Name|String|Colorpicker Name
+Side|String|Determines on what side of tab it will be|Right \| Left \| Longest \| nil
+|||
+Color|Color3|Default color
+Callback|Function|Executes code when choosing color
+#### Functions
+##### ChangeName
+```js
+<void> Dropdown:ChangeName(<string> Name)
+```
+##### ChangeColor
+```js
+<void> Colorpicker:ChangeColor(<Color3> Color)
+```
+##### ChangeCallback
+```js
+<void> Colorpicker:ChangeCallback(<function> Callback)
 ```
