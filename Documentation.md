@@ -1,32 +1,27 @@
-# Window
-```js
-<table> Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/AlexR32/BracketRewrite/main/Library.lua"))()
-<table> Window = Library(<table> Options)
+# Initialize
+```lua
+local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/AlexR32/BracketRewrite/main/Library.lua"))()
+local Window = Library({NAME, ENABLED, COLOR, SIZE, POSITION})
 ```
-### Options
-always available options
-Option|Type|Definition
--|-|-
-Name|String|Window Name
-Color|Color3|Main Color of Window
-Enabled|Boolean|Determines when the library will be opened or closed on load
-
-options available on load:
-Option|Type|Definition
--|-|-
-Background|ImageLabel|Window Background Image
-### Functions
-#### ChangeName
-```js
-<void> Window:ChangeName(<string> Name)
+||**NAME**|**ENABLED**|**COLOR**|**SIZE**|**POSITION**
+-|-|-|-|-|-
+Type|string|boolean|Color3|UDim2|UDim2
+Default|Window|true|Color3.new(1,0.5,0.25)|UDim2.new(0,296,0,296)|UDim2.new(0.5,-148,0.5,-148)
+### Methods
+```lua
+Window:ChangeName(--[[string]])
 ```
-#### ChangeColor
-```js
-<void> Window:ChangeColor(<Color3> Color)
+```lua
+Window:Toggle(--[[boolean or void]])
 ```
-#### Toggle
-```js
-<void> Window:Toggle(<boolean> State)
+```lua
+Window:ChangeColor(--[[Color3]])
+```
+```lua
+Window:ChangeSize(--[[UDim2]])
+```
+```lua
+Window:ChangePosition(--[[UDim2]])
 ```
 ## Tab
 ```js
