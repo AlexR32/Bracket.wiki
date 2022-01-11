@@ -1,13 +1,14 @@
 # Initialize
 ```lua
-local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/AlexR32/BracketRewrite/main/Library.lua"))()
+local Library = loadstring(Game:GetObjects("rbxassetid://7974127463")[1].Source)()
 local Window = Library({NAME, ENABLED, COLOR, SIZE, POSITION})
 ```
-||**NAME**|**ENABLED**|**COLOR**|**SIZE**|**POSITION**
+||NAME|ENABLED|COLOR|SIZE|POSITION
 -|-|-|-|-|-
 Type|string|boolean|Color3|UDim2|UDim2
 Default|Window|true|Color3.new(1,0.5,0.25)|UDim2.new(0,296,0,296)|UDim2.new(0.5,-148,0.5,-148)
-### Methods
+
+### Functions
 ```lua
 Window:ChangeName(--[[string]])
 ```
