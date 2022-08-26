@@ -234,7 +234,7 @@ local Window = Library:Window({Name = "Window",Enabled = true,Color = Color3.new
 			Section:Slider()
 			Section:Textbox()
 			Section:Keybind()
-			Section:Dropdown({List = workspace:GetChildren()})
+			Section:Dropdown()
 			Section:Colorpicker()
 		end
 	end
