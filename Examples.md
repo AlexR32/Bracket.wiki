@@ -243,7 +243,7 @@ end
 # Bracket V3.2
 ```lua
 local Bracket = loadstring(game:HttpGet("https://raw.githubusercontent.com/AlexR32/Bracket/main/BracketV32.lua"))()
-Bracket:Notification({Title = "Text",Description = "Text",Duration = 10}) -- Duration can be nil
+Bracket:Notification({Title = "Text",Description = "Text",Duration = 10}) -- Duration can be nil for "x" to pop up
 Bracket:Notification2({Title = "Text",Duration = 10})
 
 -- see source code for more hidden things i forgot to add in this example
@@ -360,6 +360,138 @@ local Window = Bracket:Window({Name = "Window",Enabled = true,Color = Color3.new
             --Section:SetName("Section")
 
             --Same Elements as in tab but "Side" key in table does nothing
+            Section:Divider()
+            Section:Label()
+            Section:Button()
+            Section:Toggle()
+            Section:Slider()
+            Section:Textbox()
+            Section:Keybind()
+            Section:Dropdown()
+            Section:Colorpicker()
+        end
+    end
+end
+
+```
+# Bracket V3.3
+```lua
+local Bracket = loadstring(game:HttpGet("https://raw.githubusercontent.com/AlexR32/Bracket/main/BracketV33.lua"))()
+Bracket:Notification({Title = "Text",Description = "Text",Duration = 10}) -- Duration can be nil for "x" to pop up
+Bracket:Notification2({Title = "Text",Duration = 10})
+
+-- see source code for more hidden things i forgot to add in this example
+local Window = Bracket:Window({Name = "Window",Enabled = true,Color = Color3.new(1,0.5,0.25),Size = UDim2.new(0,496,0,496),Position = UDim2.new(0.5,-248,0.5,-248)}) do
+    --Window.Name = "Name"
+    --Window.Size = UDim2.new(0,496,0,496)
+    --Window.Position = UDim2.new(0.5,-248,0.5,-248)
+    --Window.Color = Color3.new(1,0.5,0.25)
+    --Window.Enabled = true
+
+    --Window:SetValue("Flag",Value)
+    --Window:GetValue("Flag")
+
+    --Window:SaveConfig("FolderName","ConfigName")
+    --Window:LoadConfig("FolderName","ConfigName")
+    --Window:DeleteConfig("FolderName","ConfigName")
+    --Window:GetDefaultConfig("FolderName")
+    --Window:LoadDefaultConfig("FolderName")
+
+    --Window.Background -- ImageLabel
+
+    -- Watermark draggable
+    local Watermark = Window:Watermark({
+        Title = "Bracket V3.2 | Example",
+        Flag = "UI/Watermark/Position",
+        Enabled = true,
+    })
+    --Watermark.Enabled = true
+    --Watermark.Title = "Text"
+    --Watermark:SetValue({1,0,1,0}) -- Position, UDim2 but table
+
+    local Tab = Window:Tab({Name = "Tab"}) do
+        --Side might be "Left", "Right" or nil for auto side choose
+        --Tab:AddConfigSection("FolderName","Side")
+        --Tab.Name = "Name"
+
+        local Divider = Tab:Divider({Text = "Divider",Side = "Left"})
+        --Divider.Text = "Text"
+
+        local Label = Tab:Label({Text = "Label",Side = "Left"})
+        --Label.Text = "Text"
+
+        local Button = Tab:Button({Name = "Button",Side = "Left",Callback = function() end})
+        --Button.Name = "Name"
+        --Button.Callback = function() end
+        --Button:ToolTip("Text")
+
+        local Toggle = Tab:Toggle({Name = "Toggle",Flag = "Toggle",Side = "Left",Value = false,Callback = function(Toggle_Bool) end})
+        --Toggle.Name = "Name"
+        --Toggle.Callback = function(Toggle_Bool) end
+        --Toggle:SetValue(true) -- Boolean
+        --Toggle:ToolTip("Text")
+
+        local ToggleKeybind = Toggle:Keybind({Value = "NONE",Flag = "Toggle/Keybind",DoNotClear = false,Mouse = false,Callback = function(Key_String,Pressed_Bool) end,
+        Blacklist = {"W","A","S","D","Slash","Tab","Backspace","Escape","Space","Delete","Unknown","Backquote"}})
+        --ToggleKeybind.Callback = function(Key_String,Bool) end
+        --ToggleKeybind:SetValue("B")
+
+        local Slider = Tab:Slider({Name = "Slider",Flag = "Slider",Side = "Left",Min = 0,Max = 100,Value = 50,Precise = 2,Unit = "",Callback = function(Value_Number) end})
+        --Slider.Name = "Name"
+        --Slider.Callback = function(Value_Number) end
+        --Slider:SetValue(50) -- number,int
+        --Slider:ToolTip("Text")
+
+        local Textbox = Tab:Textbox({Name = "Textbox",Flag = "Textbox",Side = "Left",Value = "Text",Placeholder = "Placeholder",NumberOnly = false,Callback = function(Text_String) end})
+        --Textbox.Name = "Name"
+        --Textbox.Placeholder = "Text"
+        --Textbox.Callback = function(Text_String) end
+        --Textbox:SetValue("Text")
+        --Textbox:ToolTip("Text")
+
+        local Keybind = Tab:Keybind({Name = "Keybind",Flag = "Keybind",Side = "Left",Value = "NONE",Mouse = false,DoNotClear = false,Callback = function(Key_String,Pressed_Bool,Toggle_Bool) end,
+        Blacklist = {"W","A","S","D","Slash","Tab","Backspace","Escape","Space","Delete","Unknown","Backquote"}})
+        --Keybind.Name = "Name"
+        --Keybind.Callback = function(Key_String,Pressed_Bool,Toggle_Bool) end
+        --Keybind:SetValue("B") -- KeyCode Name
+        --Keybind:ToolTip("Text")
+        
+        local Dropdown = Tab:Dropdown({Name = "Dropdown",Flag = "Dropdown",Side = "Left",List = {
+            {
+                Name = "Head",
+                Mode = "Toggle", -- Button or Toggle
+                Value = false, -- Default
+                Callback = function(Selected)
+                    print(Selected)
+                end
+            },
+            {
+                Name = "HumanoidRootPart",
+                Mode = "Toggle",
+                Value = false,
+                Callback = function(Selected)
+                    print(Selected)
+                end
+            }
+        }})
+        --Dropdown.Name = "Name"
+        --Dropdown:BulkAdd(List_Table)
+        --Dropdown:AddOption(Option_Table)
+        --Dropdown:RemoveOption("OptionName")
+        --Dropdown:Clear()
+        --Dropdown:SetValue(OptionNames_Array)
+        --Dropdown:ToolTip("Text")
+
+        local Colorpicker = Tab:Colorpicker({Name = "Colorpicker",Flag = "Colorpicker",Side = "Left",Value = {1,1,1,0,false},Callback = function(HSVAR_Table,Color3) end})
+        --Colorpicker.Name = "Name"
+        --Colorpicker.Callback = function(HSVAR_Table,Color3) end
+        --Colorpicker:SetValue({1,1,1,0,false}) -- H,S,V,Alpha,Rainbow (HSVAR)
+        --Colorpicker:ToolTip("Text")
+
+        local Section = Tab:Section({Name = "Section",Side = "Right"}) do
+            --Section.Name = "Name"
+
+            --Same Elements as in tab but "Side" not used
             Section:Divider()
             Section:Label()
             Section:Button()
