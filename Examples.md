@@ -499,7 +499,10 @@ local Window = Bracket:Window({Name = "Window",Enabled = true,Color = Color3.new
             Section:Divider()
             Section:Label()
             Section:Button()
-            Section:Toggle():Keybind():Colorpicker()
+
+            local Toggle = Section:Toggle()
+            Toggle:Keybind() Toggle:Colorpicker()
+
             Section:Slider()
             Section:Textbox()
             Section:Keybind()
