@@ -428,18 +428,22 @@ local Window = Bracket:Window({Name = "Window",Enabled = true,Color = Color3.new
         local Toggle = Tab:Toggle({Name = "Toggle",Flag = "Toggle",Side = "Left",Value = false,Callback = function(Toggle_Bool) end})
         --Toggle.Name = "Name"
         --Toggle.Callback = function(Toggle_Bool) end
-        --Toggle:SetValue(true) -- Boolean
+        --Toggle:SetValue(true)
         --Toggle:ToolTip("Text")
 
-        local ToggleKeybind = Toggle:Keybind({Value = "NONE",Flag = "Toggle/Keybind",DoNotClear = false,Mouse = false,Callback = function(Key_String,Pressed_Bool) end,
+        local ToggleKeybind = Toggle:Keybind({Flag = "Toggle/Keybind",Value = "NONE",DoNotClear = false,Mouse = false,Callback = function(Key_String,Pressed_Bool) end,
         Blacklist = {"W","A","S","D","Slash","Tab","Backspace","Escape","Space","Delete","Unknown","Backquote"}})
         --ToggleKeybind.Callback = function(Key_String,Bool) end
         --ToggleKeybind:SetValue("B")
 
+        local ToggleColorpicker = Toggle:Colorpicker({Flag = "Toggle/Colorpicker",Value = {1,1,1,0,false},Callback = function(HSVAR_Table,Color3) end})
+        --ToggleColorpicker.Callback = function(HSVAR_Table,Color3) end
+        --ToggleColorpicker:SetValue({1,1,1,0,false}) -- H,S,V,Alpha,Rainbow (HSVAR)
+
         local Slider = Tab:Slider({Name = "Slider",Flag = "Slider",Side = "Left",Min = 0,Max = 100,Value = 50,Precise = 2,Unit = "",Callback = function(Value_Number) end})
         --Slider.Name = "Name"
         --Slider.Callback = function(Value_Number) end
-        --Slider:SetValue(50) -- number,int
+        --Slider:SetValue(50)
         --Slider:ToolTip("Text")
 
         local Textbox = Tab:Textbox({Name = "Textbox",Flag = "Textbox",Side = "Left",Value = "Text",Placeholder = "Placeholder",NumberOnly = false,Callback = function(Text_String) end})
@@ -495,7 +499,7 @@ local Window = Bracket:Window({Name = "Window",Enabled = true,Color = Color3.new
             Section:Divider()
             Section:Label()
             Section:Button()
-            Section:Toggle()
+            Section:Toggle():Keybind():Colorpicker()
             Section:Slider()
             Section:Textbox()
             Section:Keybind()
@@ -503,6 +507,71 @@ local Window = Bracket:Window({Name = "Window",Enabled = true,Color = Color3.new
             Section:Colorpicker()
         end
     end
+    local SettingsTab = Window:Tab({Name = "Settings"}) do
+        local MenuSection = SettingsTab:Section({Name = "Menu",Side = "Left"}) do
+            local UIToggle = MenuSection:Toggle({Name = "Enabled",IgnoreFlag = true,Flag = "UI/Toggle",
+            Value = Window.Enabled,Callback = function(Bool) Window.Enabled = Bool end})
+            UIToggle:Keybind({Value = "RightShift",Flag = "UI/Keybind",DoNotClear = true})
+            UIToggle:Colorpicker({Flag = "UI/Color",Value = {1,0.25,1,0,true},
+            Callback = function(HSVAR,Color) Window.Color = Color end})
+            MenuSection:Toggle({Name = "Open On Load",Flag = "UI/OOL",Value = true})
+            MenuSection:Toggle({Name = "Blur Gameplay",Flag = "UI/Blur",Value = false,
+            Callback = function() Window.Enabled = Window.Enabled end})
+            MenuSection:Toggle({Name = "Watermark",Flag = "UI/Watermark",Value = true,
+            Callback = function(Bool) Window.Watermark.Enabled = Bool end})
+        end
+        SettingsTab:AddConfigSection("Bracket_Example","Left")
+        local BackgroundSection = SettingsTab:Section({Name = "Background",Side = "Right"}) do
+            BackgroundSection:Dropdown({Name = "Image",Flag = "Background/Image",List = {
+                {Name = "Legacy",Mode = "Button",Callback = function()
+                    Window.Background.Image = "rbxassetid://2151741365"
+                    Window.Flags["Background/CustomImage"] = ""
+                end},
+                {Name = "Hearts",Mode = "Button",Callback = function()
+                    Window.Background.Image = "rbxassetid://6073763717"
+                    Window.Flags["Background/CustomImage"] = ""
+                end},
+                {Name = "Abstract",Mode = "Button",Callback = function()
+                    Window.Background.Image = "rbxassetid://6073743871"
+                    Window.Flags["Background/CustomImage"] = ""
+                end},
+                {Name = "Hexagon",Mode = "Button",Callback = function()
+                    Window.Background.Image = "rbxassetid://6073628839"
+                    Window.Flags["Background/CustomImage"] = ""
+                end},
+                {Name = "Circles",Mode = "Button",Callback = function()
+                    Window.Background.Image = "rbxassetid://6071579801"
+                    Window.Flags["Background/CustomImage"] = ""
+                end},
+                {Name = "Lace With Flowers",Mode = "Button",Callback = function()
+                    Window.Background.Image = "rbxassetid://6071575925"
+                    Window.Flags["Background/CustomImage"] = ""
+                end},
+                {Name = "Floral",Mode = "Button",Callback = function()
+                    Window.Background.Image = "rbxassetid://5553946656"
+                    Window.Flags["Background/CustomImage"] = ""
+                end,Value = true},
+                {Name = "Halloween",Mode = "Button",Callback = function()
+                    Window.Background.Image = "rbxassetid://11113209821"
+                    Window.Flags["Background/CustomImage"] = ""
+                end},
+                {Name = "Christmas",Mode = "Button",Callback = function()
+                    Window.Background.Image = "rbxassetid://11711560928"
+                    Window.Flags["Background/CustomImage"] = ""
+                end}
+            }})
+            BackgroundSection:Textbox({Name = "Custom Image",Flag = "Background/CustomImage",Placeholder = "rbxassetid://ImageId",
+            Callback = function(String) if string.gsub(String," ","") ~= "" then Window.Background.Image = String end end})
+            BackgroundSection:Colorpicker({Name = "Color",Flag = "Background/Color",Value = {1,1,0,0,false},
+            Callback = function(HSVAR,Color) Window.Background.ImageColor3 = Color Window.Background.ImageTransparency = HSVAR[4] end})
+            BackgroundSection:Slider({Name = "Tile Offset",Flag = "Background/Offset",Min = 74,Max = 296,Value = 74,
+            Callback = function(Number) Window.Background.TileSize = UDim2.new(0,Number,0,Number) end})
+        end
+    end
 end
+
+Window:SetValue("Background/Offset",296)
+Window:LoadDefaultConfig("Bracket_Example")
+Window:SetValue("UI/Toggle",Window.Flags["UI/OOL"])
 
 ```
