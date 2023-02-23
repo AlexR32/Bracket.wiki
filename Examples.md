@@ -395,10 +395,16 @@ local Window = Bracket:Window({Name = "Window",Enabled = true,Color = Color3.new
     --Window:SaveConfig("FolderName","ConfigName")
     --Window:LoadConfig("FolderName","ConfigName")
     --Window:DeleteConfig("FolderName","ConfigName")
-    --Window:GetDefaultConfig("FolderName")
-    --Window:LoadDefaultConfig("FolderName")
+
+    --Window:GetAutoLoadConfig("FolderName")
+    --Window:AddToAutoLoad("FolderName","ConfigName")
+    --Window:RemoveFromAutoLoad("FolderName")
+    --Window:AutoLoadConfig("FolderName")
 
     --Window.Background -- ImageLabel
+    --Window.Background.ImageTransparency = 0
+    --Window.Background.ImageColor3 = Color3.new(0,0,0)
+    --Window.Background.Image = "rbxassetid://5553946656"
 
     -- Watermark draggable
     local Watermark = Window:Watermark({
@@ -447,11 +453,11 @@ local Window = Bracket:Window({Name = "Window",Enabled = true,Color = Color3.new
         --Slider.Callback = function(Value_Number) end
         --Slider:ToolTip("Text")
 
-        local Textbox = Tab:Textbox({Name = "Textbox",Flag = "Textbox",Side = "Left",Value = "Text",Placeholder = "Placeholder",NumberOnly = false,Callback = function(Text_String) end})
+        local Textbox = Tab:Textbox({Name = "Textbox",Flag = "Textbox",Side = "Left",Value = "Text",Placeholder = "Placeholder",NumberOnly = false,Callback = function(Text_String,EnterPressed) end})
         --Textbox.Name = "Name"
         --Textbox.Value = "Text"
         --Textbox.Placeholder = "Text"
-        --Textbox.Callback = function(Text_String) end
+        --Textbox.Callback = function(Text_String,EnterPressed) end
         --Textbox:ToolTip("Text")
 
         local Keybind = Tab:Keybind({Name = "Keybind",Flag = "Keybind",Side = "Left",Value = "NONE",Mouse = false,DoNotClear = false,Callback = function(Key_String,Pressed_Bool,Toggle_Bool) end,
@@ -511,22 +517,30 @@ local Window = Bracket:Window({Name = "Window",Enabled = true,Color = Color3.new
             Section:Colorpicker()
         end
     end
-    local SettingsTab = Window:Tab({Name = "Settings"}) do
-        local MenuSection = SettingsTab:Section({Name = "Menu",Side = "Left"}) do
-            local UIToggle = MenuSection:Toggle({Name = "Enabled",IgnoreFlag = true,Flag = "UI/Toggle",
+    local OptionsTab = Window:Tab({Name = "Options"}) do
+        local MenuSection = OptionsTab:Section({Name = "Menu",Side = "Left"}) do
+            local UIToggle = MenuSection:Toggle({Name = "UI Enabled",Flag = "UI/Enabled",IgnoreFlag = true,
             Value = Window.Enabled,Callback = function(Bool) Window.Enabled = Bool end})
             UIToggle:Keybind({Value = "RightShift",Flag = "UI/Keybind",DoNotClear = true})
             UIToggle:Colorpicker({Flag = "UI/Color",Value = {1,0.25,1,0,true},
             Callback = function(HSVAR,Color) Window.Color = Color end})
+
             MenuSection:Toggle({Name = "Open On Load",Flag = "UI/OOL",Value = true})
             MenuSection:Toggle({Name = "Blur Gameplay",Flag = "UI/Blur",Value = false,
             Callback = function(Bool) Window.Blur = Bool end})
-            MenuSection:Toggle({Name = "Watermark",Flag = "UI/Watermark",Value = true,
-            Callback = function(Bool) Window.Watermark.Enabled = Bool end})
+
+            MenuSection:Toggle({Name = "Watermark",Flag = "UI/Watermark/Enabled",Value = true,
+            Callback = function(Bool) Window.Watermark.Enabled = Bool end}):Keybind({Flag = "UI/Watermark/Keybind"})
         end
-        SettingsTab:AddConfigSection("Bracket_Example","Left")
-        local BackgroundSection = SettingsTab:Section({Name = "Background",Side = "Right"}) do
-            BackgroundSection:Dropdown({Name = "Image",Flag = "Background/Image",List = {
+
+        OptionsTab:AddConfigSection("Bracket_Example","Left")
+
+        local BackgroundSection = OptionsTab:Section({Name = "Background",Side = "Right"}) do
+            BackgroundSection:Colorpicker({Name = "Color",Flag = "Background/Color",Value = {1,1,0,0,false},
+            Callback = function(HSVAR,Color) Window.Background.ImageColor3 = Color Window.Background.ImageTransparency = HSVAR[4] end})
+            BackgroundSection:Textbox({HideName = true,Flag = "Background/CustomImage",Placeholder = "rbxassetid://ImageId",
+            Callback = function(String,EnterPressed) if EnterPressed then Window.Background.Image = String end end})
+            BackgroundSection:Dropdown({HideName = true,Flag = "Background/Image",List = {
                 {Name = "Legacy",Mode = "Button",Callback = function()
                     Window.Background.Image = "rbxassetid://2151741365"
                     Window.Flags["Background/CustomImage"] = ""
@@ -564,18 +578,15 @@ local Window = Bracket:Window({Name = "Window",Enabled = true,Color = Color3.new
                     Window.Flags["Background/CustomImage"] = ""
                 end}
             }})
-            BackgroundSection:Textbox({Name = "Custom Image",Flag = "Background/CustomImage",Placeholder = "rbxassetid://ImageId",
-            Callback = function(String) if string.gsub(String," ","") ~= "" then Window.Background.Image = String end end})
-            BackgroundSection:Colorpicker({Name = "Color",Flag = "Background/Color",Value = {1,1,0,0,false},
-            Callback = function(HSVAR,Color) Window.Background.ImageColor3 = Color Window.Background.ImageTransparency = HSVAR[4] end})
-            BackgroundSection:Slider({Name = "Tile Offset",Flag = "Background/Offset",Min = 74,Max = 296,Value = 74,
-            Callback = function(Number) Window.Background.TileSize = UDim2.new(0,Number,0,Number) end})
+            BackgroundSection:Slider({Name = "Tile Offset",Flag = "Background/Offset",Wide = true,Min = 74,Max = 296,Value = 74,
+            Callback = function(Number) Window.Background.TileSize = UDim2.fromOffset(Number,Number) end})
         end
     end
 end
 
 Window:SetValue("Background/Offset",74)
-Window:LoadDefaultConfig("Bracket_Example")
-Window:SetValue("UI/Toggle",Window.Flags["UI/OOL"])
+Window:AutoLoadConfig("Bracket_Example")
+Window:SetValue("UI/Enabled",Window.Flags["UI/OOL"])
+
 
 ```
